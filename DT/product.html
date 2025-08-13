@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sản phẩm - ShopPhone</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #333;
+      padding: 15px 20px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .btn {
+      background-color: #28a745;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .breadcrumb a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .title {
+      color: #c40000;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .brand-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-button {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      background-color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .filter-button.active {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .sort-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sort-options button {
+      padding: 8px 15px;
+      border: 1px solid #ccc;
+      background-color: white;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .sort-options button:hover {
+      background-color: #f0f0f0;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      position: relative;
+      text-align: center;
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .price {
+      color: red;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 14px;
+    }
+
+    .discount-badge, .installment-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: red;
+      color: white;
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 3px;
+    }
+
+    .installment-badge {
+      top: 10px;
+      right: 10px;
+      background-color: #eee;
+      color: red;
+    }
+
+    .note {
+      background-color: #f7f7f7;
+      font-size: 12px;
+      padding: 6px;
+      margin-top: 10px;
+      border-radius: 5px;
+      color: #444;
+    }
+
+    .buy-btn {
+      margin-top: 10px;
+      background-color: #007bff;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .buy-btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="home.html" class="logo">ShopPhone</a>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html" class="btn">Đăng nhập</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <div class="breadcrumb">
+      <a href="home.html">Trang chủ</a> / <span>Điện thoại</span>
+    </div>
+
+    <div class="title">
+      Điện Thoại Di Động Thông Minh, Smartphone Chính Hãng, Giá Tốt
+    </div>
+
+    <div class="brand-filter">
+      <button class="filter-button active" onclick="filterProducts('all')">Tất cả</button>
+      <button class="filter-button" onclick="filterProducts('iphone')">iPhone</button>
+      <button class="filter-button" onclick="filterProducts('samsung')">Samsung</button>
+      <button class="filter-button" onclick="filterProducts('xiaomi')">Xiaomi</button>
+      <button class="filter-button" onclick="filterProducts('oppo')">OPPO</button>
+      <button class="filter-button" onclick="filterProducts('tecno')">Tecno</button>
+      <button class="filter-button" onclick="filterProducts('realme')">realme</button>
+      <button class="filter-button" onclick="filterProducts('honor')">Honor</button>
+    </div>
+
+    <div class="sort-options">
+      <button><strong>Nổi bật</strong></button>
+      <button>Giảm nhiều</button>
+      <button>Xem nhiều</button>
+      <button>Giá ⬇</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+      <!-- Product Cards -->
+      <div class="product-card" data-brand="iphone">
+        <span class="installment-badge">Trả góp 0%</span>
+        <span class="discount-badge">-15%</span>
+        <img src="imgcss/16prm.avif" alt="iPhone 16 Pro Max">
+        <h3>iPhone 16 Pro Max 256GB Chính Hãng (VN/A)</h3>
+        <p class="price">29.690.000 đ</p>
+        <p class="old-price">34.990.000 đ</p>
+        <div class="note">Trade in tặng AirPods 4<br>Trả góp 0 lãi, 0 phí phát sinh</div>
+        <button class="buy-btn">MUA</button>
+      </div>
+
+      <div class="product-card" data-brand="samsung">
+        <span class="installment-badge">Trả góp 0%</span>
+        <span class="discount-badge">-22%</span>
+        <img src="imgcss/s25.avif" alt="Samsung Galaxy S25">
+        <h3>Samsung Galaxy S25 Ultra 5G 256GB</h3>
+        <p class="price">26.490.000 đ</p>
+        <p class="old-price">33.990.000 đ</p>
+        <div class="note">HSSV giảm thêm 5%<br>Trade-in giảm đến 2 triệu</div>
+        <button class="buy-btn">MUA</button>
+      </div>
+
+      <div class="product-card" data-brand="samsung">
+        <span class="installment-badge">Trả góp 0%</span>
+        <span class="discount-badge">-4%</span>
+        <img src="imgcss/z7.avif" alt="Galaxy Z Fold7">
+        <h3>Samsung Galaxy Z Fold7 5G 256GB Chính Hãng</h3>
+        <p class="price">44.990.000 đ</p>
+        <p class="old-price">46.990.000 đ</p>
+        <div class="note">Giảm thêm đến 5 triệu<br>Trả góp 0% đến 18 tháng</div>
+        <button class="buy-btn">MUA</button>
+      </div>
+
+      <div class="product-card" data-brand="samsung">
+        <span class="installment-badge">Trả góp 0%</span>
+        <span class="discount-badge">-7%</span>
+        <img src="imgcss/z plip7.avif" alt="Galaxy Z Flip7">
+        <h3>Samsung Galaxy Z Flip7 256GB Chính Hãng</h3>
+        <p class="price">26.990.000 đ</p>
+        <p class="old-price">28.990.000 đ</p>
+        <div class="note">Giảm thêm 4 triệu<br>Trả góp 0% đến 18 tháng</div>
+        <button class="buy-btn">MUA</button>
+      </div>
+
+      <div class="product-card" data-brand="iphone">
+        <span class="installment-badge">Trả góp 0%</span>
+        <span class="discount-badge">-11%</span>
+        <img src="imgcss/16prm.avif" alt="iPhone 16 Pro Max 512GB">
+        <h3>iPhone 16 Pro Max 512GB Chính Hãng (VN/A)</h3>
+        <p class="price">36.290.000 đ</p>
+        <p class="old-price">40.990.000 đ</p>
+        <div class="note">Trade in tặng AirPods 4<br>Trả góp: 0 lãi, 0 phí phát sinh</div>
+        <button class="buy-btn">MUA</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function filterProducts(brand) {
+      const products = document.querySelectorAll('.product-card');
+      products.forEach(product => {
+        if (brand === 'all' || product.getAttribute('data-brand') === brand) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+
+      // Update active button class
+      const buttons = document.querySelectorAll('.filter-button');
+      buttons.forEach(button => {
+        button.classList.remove('active');
+      });
+      document.querySelector(`.filter-button:contains('${brand}')`).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

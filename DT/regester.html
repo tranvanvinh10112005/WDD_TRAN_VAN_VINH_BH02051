@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng ký</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .register-container {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      width: 360px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 12px;
+      display: block;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    input:focus {
+      border-color: #5563DE;
+      box-shadow: 0 0 6px rgba(85, 99, 222, 0.3);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 18px;
+      background: linear-gradient(90deg, #5563DE, #74ABE2);
+      border: none;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.15s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #4453c4, #5e9fd9);
+      transform: translateY(-2px);
+    }
+
+    p {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    a {
+      color: #5563DE;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 10px;
+      color: red;
+      font-size: 13px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2>Đăng ký</h2>
+    <form id="registerForm">
+      <label for="full_name">Họ tên:</label>
+      <input type="text" id="full_name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="username">Tên đăng nhập:</label>
+      <input type="text" id="username" required>
+
+      <label for="password">Mật khẩu:</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">Đăng ký</button>
+    </form>
+
+    <p id="message"></p>
+    <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let username = document.getElementById('username').value.trim();
+      let password = document.getElementById('password').value;
+      let fullName = document.getElementById('full_name').value.trim();
+      let email = document.getElementById('email').value.trim();
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+
+      if (users.find(user => user.username === username)) {
+        document.getElementById('message').textContent = "Tên đăng nhập đã tồn tại!";
+        return;
+      }
+
+      users.push({ username, password, fullName, email });
+      localStorage.setItem('users', JSON.stringify(users));
+
+      alert("Đăng ký thành công!");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
